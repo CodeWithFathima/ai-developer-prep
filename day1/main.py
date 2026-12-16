@@ -1,7 +1,9 @@
+from pathlib import Path
 from document_loader import DocumentLoader
 
-loader = DocumentLoader("data")
-# print(loader.folder_path)
+data_folder = Path(__file__).parent / "data"
+loader = DocumentLoader(data_folder)
+print(loader)# print(loader.folder_path)
 # print(loader.list_files())
 # print(loader.load_txt("notes1.txt"))
 # print(loader.load_pdf("sample.pdf")[:200])
