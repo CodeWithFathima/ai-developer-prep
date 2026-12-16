@@ -1,0 +1,17 @@
+MLOps (Machine Learning Operations) is a set of practices for reliably building, deploying, and maintaining machine learning models in production. It combines ideas from machine learning, data engineering, and DevOps to automate workflows and keep models accurate over time.
+
+
+Why MLOps Matters
+
+A model that works in a notebook can still fail or go stale in the real world. MLOps helps teams:
+• Reproduce results by versioning code, data, and experiments.
+• Ship faster with automated testing and CI/CD pipelines.
+• Catch decay early by tracking accuracy, latency, and data drift in production.
+• Retrain smoothly when new data changes how the model should behave.
+
+Key Lifecycle Stages
+
+• Data & Experimentation: Cleaning data, engineering features, and logging training runs.
+• Packaging & CI/CD: Validating data and models, bundling code/artifacts (often with containers), and deploying safely.
+• Serving & Monitoring: Running inference for users or batch jobs while watching for performance drops or drift.
+• Continuous Retraining: Feeding real-world feedback and fresh data back into training pipelines.

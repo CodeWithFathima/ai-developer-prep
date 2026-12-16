@@ -1,0 +1,17 @@
+Data science is an interdisciplinary field that uses statistics, programming, machine learning, and domain knowledge to turn raw data into useful insights and predictions [Highlight end] 
+
+How the Workflow Usually Goes
+
+• Collect & store: Pull data from databases, APIs, apps, or sensors, often using SQL and cloud or big data tools.
+• Clean & prepare: Fix missing values, duplicates, and formatting issues so the data is reliable.
+• Explore & analyze: Look for trends, correlations, and patterns using statistical methods.
+• Model & predict: Build machine learning or statistical models to forecast outcomes or automate decisions.
+• Visualize & communicate: Share findings through charts, dashboards, and clear stories so teams can act on them.
+
+
+Core Skills & Tools
+
+• Languages: Python, R, and SQL
+• Math & stats: Probability, statistics, linear algebra, and experimental design
+• Libraries & BI: NumPy, pandas, scikit-learn, Tableau, and Power BI
+• Big data & cloud: Spark, Hadoop, data warehouses/lakes, and cloud platforms
