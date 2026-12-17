@@ -1,12 +1,16 @@
 from pathlib import Path
 from pypdf import PdfReader
+import logging
 
+logger = logging.getLogger(__name__)
 class DocumentLoader:
 
     def __init__(self, folder_path):
         self.folder_path = Path(folder_path)
 
     def list_files(self):
+        if not self.folder_path.exists():
+            raise FileNotFoundError(f"folder not found: {self.folder_path}")
         names = []
         for item in self.folder_path.iterdir():
             if item.suffix == ".txt" or item.suffix == ".pdf":
@@ -29,10 +33,14 @@ class DocumentLoader:
     def load_all(self):
         docs = {}
         for name in self.list_files():
-            if name.endswith(".txt"):
-                docs[name] = self.load_txt(name)
-            elif name.endswith(".pdf"):
-                docs[name] = self.load_pdf(name)
+            try:
+                if name.endswith(".txt"):
+                    docs[name] = self.load_txt(name)
+                elif name.endswith(".pdf"):
+                    docs[name] = self.load_pdf(name)
+                logger.info(f"Loaded {name}")
+            except Exception as e:
+                logger.error(f"Failed to load {name}:{e}")
         return docs
     
     def __str__(self):
