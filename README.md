@@ -15,3 +15,9 @@ How to run:
 - Added error handling to DocumentLoader: a clear error if the folder is missing, and a bad file is skipped instead of crashing the program.
 - Added logging (INFO and ERROR messages with time) instead of print statements.
 - Set up a virtual environment and a .env file to keep API keys out of the code (.env is in .gitignore).
+
+
+## Day 3: HTTP and REST with the requests library
+- Learned how programs talk to servers: GET reads data, POST sends data, and status codes show the result (200 = OK, 201 = created, 404 = not found).
+- Wrote `fetch_json(url)` in `day3/api_client.py`. It uses a timeout, checks for errors, logs success or failure, and returns the JSON or `None`.
+- Used it to read my GitHub profile (login, public repos, followers) and tested a bad URL, which logs an error without crashing.
