@@ -1,0 +1,4 @@
+-> At temperature 0, the 3 answers were the same.
+-> At temperature 1, the 3 answers were different.
+-> For a customer support bot I would use a low temperature, because answers must be steady and correct.
+-> For creative slogans I would use a higher temperature, to get more ideas.

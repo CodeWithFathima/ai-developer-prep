@@ -21,3 +21,9 @@ How to run:
 - Learned how programs talk to servers: GET reads data, POST sends data, and status codes show the result (200 = OK, 201 = created, 404 = not found).
 - Wrote `fetch_json(url)` in `day3/api_client.py`. It uses a timeout, checks for errors, logs success or failure, and returns the JSON or `None`.
 - Used it to read my GitHub profile (login, public repos, followers) and tested a bad URL, which logs an error without crashing.
+
+
+## Day 4: Calling the Groq LLM API
+- Called the Groq API from Python using the `groq` library, with the API key loaded from a `.env` file.
+- Wrote `ask_llm(question, temperature, system_prompt)` in `day4/llm_client.py`. It sends a question to the model, logs the result, and returns the answer text or `None` if the call fails.
+- Compared temperature 0 (same answer every time) with temperature 1 (different answers), and used a system prompt to change how the model answers.
