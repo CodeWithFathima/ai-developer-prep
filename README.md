@@ -27,3 +27,16 @@ How to run:
 - Called the Groq API from Python using the `groq` library, with the API key loaded from a `.env` file.
 - Wrote `ask_llm(question, temperature, system_prompt)` in `day4/llm_client.py`. It sends a question to the model, logs the result, and returns the answer text or `None` if the call fails.
 - Compared temperature 0 (same answer every time) with temperature 1 (different answers), and used a system prompt to change how the model answers.
+
+
+## Day 5: Prompt engineering with system prompts
+- Wrote 5 system prompts for a bookshop support bot (vague, role only, role + rules, role + rules + tone, full with a strict format) and ran them on the same question with `temperature=0`, so the differences came from the prompt and not from randomness.
+- The vague and role-only prompts invented details like phone numbers and emails (hallucination). Adding rules such as "never invent contact details" and "if you don't know, say so" stopped this, and adding a format made the answers short and ended with one question.
+- In a trap test ("What is the capital of France?"), the bot refused politely and asked how it could help with the order. A good system prompt has four parts: role, rules, tone and output format.
+
+
+## Day 6: Few-shot prompting, JSON output and Pydantic validation
+- **Few-shot prompting:** I put examples in the system prompt so the model copies the pattern. For an easy task the answer was the same without examples, but examples help more when the output format must be exact.
+- **JSON output:** I made the model return only JSON and read it with `json.loads` (text to Python dictionary). If the model adds extra words, `json.loads` fails, so I catch the error with `try/except`, log it, and keep the program running.
+- **Pydantic validation:** I created a `Ticket` model in `models.py` with `category` (only "order", "refund" or "other", using `Literal`) and `urgent` (true or false). Missing fields, wrong types and unknown labels like "shipping" are rejected with clear errors.
+- **Retries:** `classify_message` in `classifier.py` calls the model, parses the JSON and validates it. If that fails, it tries again, up to 3 times, and returns `None` if all attempts fail.
