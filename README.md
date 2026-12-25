@@ -40,3 +40,9 @@ How to run:
 - **JSON output:** I made the model return only JSON and read it with `json.loads` (text to Python dictionary). If the model adds extra words, `json.loads` fails, so I catch the error with `try/except`, log it, and keep the program running.
 - **Pydantic validation:** I created a `Ticket` model in `models.py` with `category` (only "order", "refund" or "other", using `Literal`) and `urgent` (true or false). Missing fields, wrong types and unknown labels like "shipping" are rejected with clear errors.
 - **Retries:** `classify_message` in `classifier.py` calls the model, parses the JSON and validates it. If that fails, it tries again, up to 3 times, and returns `None` if all attempts fail.
+
+
+## Day 8: FastAPI basics
+- Built my first web API with FastAPI and ran it with uvicorn. Routes: `/` (hello message), `/hello/{name}` (a value from the URL) and `/ask` (POST).
+- The `/ask` endpoint takes a question, calls my `ask_llm` function with a system prompt (max 3 sentences, simple English) and returns the answer. Pydantic models describe the request (`AskRequest`, question must be 3 to 500 characters) and the response (`AskResponse`).
+- Errors are handled: a missing or too short question gives `422` (FastAPI checks it before my code runs), and if the model call fails the API returns `503` with a clear message instead of crashing. I tested everything on the automatic `/docs` page.
